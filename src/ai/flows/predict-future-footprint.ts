@@ -41,7 +41,7 @@ const prompt = ai.definePrompt({
   Given the following historical carbon footprint data, predict the carbon footprint for the next 7 days.  Return ONLY the predicted numerical carbon footprint for the next 7 days (with no other text), followed by an explanation of your prediction.
 
   Historical Data (CSV):
-  {{historicalData}}`,
+  {{{historicalData}}}`,
 });
 
 const predictFutureFootprintFlow = ai.defineFlow(
@@ -52,18 +52,24 @@ const predictFutureFootprintFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
+    const textOutput = output?.text || '';
+    
     // Parse the output to separate the predicted footprint (array of numbers) and explanation
-    const regex = /([-+]?[0-9]+\.?[0-9]*)/g; // Matches floating point numbers
-    const predictedFootprintMatches = [];
+    const regex = /([-+]?(\d*\.)?\d+)/g; // Matches floating point and integer numbers
+    const predictedFootprintMatches: number[] = [];
     let match;
 
-    while ((match = regex.exec(output!.text)) !== null) {
-      predictedFootprintMatches.push(parseFloat(match[1]));
+    while ((match = regex.exec(textOutput)) !== null && predictedFootprintMatches.length < 7) {
+      predictedFootprintMatches.push(parseFloat(match[0]));
     }
 
-    const explanation = output!.text.replace(regex, '').trim();
+    // Anything that's not a number is part of the explanation.
+    const explanation = textOutput.replace(regex, '').replace(/[, ]+/g, ' ').trim();
 
-    // Ensure that we have exactly 7 days predicted
+    // Ensure we have 7 days, padding with 0 if necessary
+    while (predictedFootprintMatches.length < 7) {
+      predictedFootprintMatches.push(0);
+    }
     const predictedFootprint = predictedFootprintMatches.slice(0, 7);
 
     return {predictedFootprint, explanation};
