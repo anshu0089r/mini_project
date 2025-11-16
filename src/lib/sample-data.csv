@@ -1,0 +1,8 @@
+date,transport_type,transport_dist,electricity_kwh,food_habit,waste_kg,footprint_kg
+2024-05-01,car,20,5,non-veg,1,12.8
+2024-05-02,bus,15,4.5,non-veg,0.8,8.895
+2024-05-03,bike,10,4,veg,1.2,3.76
+2024-05-04,car,30,6,non-veg,1.5,14.15
+2024-05-05,bus,25,5.5,veg,0.5,5.895
+2024-05-06,car,15,4.8,non-veg,1.1,10.272
+2024-05-07,bike,5,3.5,veg,0.7,2.215
