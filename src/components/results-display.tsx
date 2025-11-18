@@ -15,26 +15,39 @@ import {
   ChartTooltipContent,
   ChartConfig,
 } from '@/components/ui/chart';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Label } from 'recharts';
-import { TrendingUp, CalendarDays, CheckCircle, Info, Lightbulb } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Label, Pie, PieChart, Cell } from 'recharts';
+import { TrendingUp, CalendarDays, CheckCircle, Info, Lightbulb, PieChartIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const chartConfig = {
+const barChartConfig = {
   footprint: {
     label: 'CO2e (kg)',
     color: 'hsl(var(--primary))',
   },
 } satisfies ChartConfig;
 
+const pieChartConfig = {
+  transport: { label: 'Transport', color: 'hsl(var(--chart-1))' },
+  electricity: { label: 'Electricity', color: 'hsl(var(--chart-2))' },
+  food: { label: 'Food', color: 'hsl(var(--chart-3))' },
+  waste: { label: 'Waste', color: 'hsl(var(--chart-4))' },
+} satisfies ChartConfig;
+
 export function ResultsDisplay({ results }: { results: FormState }) {
-  const { dailyFootprint, monthlyFootprint, predictions, recommendations, explanation } =
+  const { dailyFootprint, monthlyFootprint, predictions, recommendations, explanation, breakdown } =
     results;
 
-  const chartData =
+  const barChartData =
     predictions?.map((value, index) => ({
       day: `Day ${index + 1}`,
       footprint: value,
     })) || [];
+    
+  const pieChartData = breakdown ? Object.entries(breakdown).map(([key, value]) => ({
+    name: pieChartConfig[key as keyof typeof pieChartConfig]?.label,
+    value: value,
+    fill: `var(--color-${key})`
+  })) : [];
 
   if (dailyFootprint === undefined) {
     return (
@@ -87,6 +100,29 @@ export function ResultsDisplay({ results }: { results: FormState }) {
         </Card>
       </div>
 
+       <Card className="shadow-lg rounded-2xl">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-3 font-headline text-2xl">
+            <PieChartIcon className="text-primary h-7 w-7" /> Footprint Breakdown
+            </CardTitle>
+          <CardDescription>
+            See where your emissions are coming from.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ChartContainer config={pieChartConfig} className="min-h-[250px] w-full">
+            <PieChart accessibilityLayer>
+                <ChartTooltip content={<ChartTooltipContent nameKey="value" hideLabel />} />
+                <Pie data={pieChartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
+                    {pieChartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                </Pie>
+            </PieChart>
+          </ChartContainer>
+        </CardContent>
+      </Card>
+
       <Card className="shadow-lg rounded-2xl">
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Next 7 Days Footprint Prediction</CardTitle>
@@ -96,8 +132,8 @@ export function ResultsDisplay({ results }: { results: FormState }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
-            <BarChart accessibilityLayer data={chartData}>
+          <ChartContainer config={barChartConfig} className="min-h-[250px] w-full">
+            <BarChart accessibilityLayer data={barChartData}>
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="day"

@@ -24,6 +24,12 @@ export type FormState = {
   predictions?: number[];
   recommendations?: string[];
   explanation?: string;
+  breakdown?: {
+    transport: number;
+    electricity: number;
+    food: number;
+    waste: number;
+  },
   error?: string;
   fieldErrors?: Record<string, string[] | undefined>;
 };
