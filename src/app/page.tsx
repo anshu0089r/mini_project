@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { Header } from '@/components/header';
 import { Dashboard } from '@/components/dashboard';
-import { AlternativeFinder } from '@/components/alternative-finder';
 
 export default function Home() {
   return (
@@ -32,9 +31,6 @@ export default function Home() {
 
         <Dashboard />
 
-        <section className="mt-16">
-          <AlternativeFinder />
-        </section>
       </main>
       <footer className="mt-16 w-full border-t bg-card py-8">
         <div className="container mx-auto text-center text-muted-foreground">

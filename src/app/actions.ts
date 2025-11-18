@@ -6,7 +6,6 @@ import { addDoc, collection, getFirestore } from 'firebase/firestore';
 
 import { getPersonalizedRecommendations } from '@/ai/flows/personalized-emission-recommendations';
 import { predictFutureFootprint } from '@/ai/flows/predict-future-footprint';
-import { getAlternative } from '@/ai/flows/get-alternative';
 import {
   ELECTRICITY_EMISSION_FACTOR,
   FOOD_EMISSION_FACTORS,
@@ -130,19 +129,5 @@ export async function calculateFootprint(
     return {
       error,
     };
-  }
-}
-
-export async function findAlternative(
-  item: string
-): Promise<{ alternative?: string; error?: string }> {
-  try {
-    const result = await getAlternative({ item });
-    return { alternative: result.alternative };
-  } catch (e) {
-    console.error(e);
-    const error =
-      e instanceof Error ? e.message : 'An unexpected error occurred.';
-    return { error };
   }
 }
