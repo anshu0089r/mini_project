@@ -38,15 +38,15 @@ export function ResultsDisplay({ results }: { results: FormState }) {
 
   if (dailyFootprint === undefined) {
     return (
-      <Card className="flex h-full flex-col items-center justify-center p-8 text-center shadow-lg">
+      <Card className="flex h-full flex-col items-center justify-center p-8 text-center shadow-2xl rounded-2xl bg-card">
         <CardHeader>
-          <CardTitle className="text-2xl">Your Eco-Report</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-3xl font-headline">Your Eco-Report</CardTitle>
+          <CardDescription className="text-lg">
             Fill out the form to see your carbon footprint analysis.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Info className="mx-auto h-16 w-16 text-muted-foreground" />
+          <Info className="mx-auto h-20 w-20 text-muted-foreground" />
         </CardContent>
       </Card>
     );
@@ -54,49 +54,49 @@ export function ResultsDisplay({ results }: { results: FormState }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="shadow-md">
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="shadow-lg rounded-xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
+            <CardTitle className="text-base font-medium font-headline">
               Daily Footprint
             </CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <TrendingUp className="h-5 w-5 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold">
               {dailyFootprint?.toFixed(2) ?? <Skeleton className="h-8 w-24" />}
             </div>
-            <p className="text-xs text-muted-foreground">kg CO2e per day</p>
+            <p className="text-sm text-muted-foreground">kg CO2e per day</p>
           </CardContent>
         </Card>
-        <Card className="shadow-md">
+        <Card className="shadow-lg rounded-xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
+            <CardTitle className="text-base font-medium font-headline">
               Est. Monthly Footprint
             </CardTitle>
-            <CalendarDays className="h-4 w-4 text-muted-foreground" />
+            <CalendarDays className="h-5 w-5 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold">
               {monthlyFootprint?.toFixed(2) ?? (
                 <Skeleton className="h-8 w-24" />
               )}
             </div>
-            <p className="text-xs text-muted-foreground">kg CO2e per month</p>
+            <p className="text-sm text-muted-foreground">kg CO2e per month</p>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="shadow-lg">
+      <Card className="shadow-lg rounded-2xl">
         <CardHeader>
-          <CardTitle>Next 7 Days Footprint Prediction</CardTitle>
+          <CardTitle className="font-headline text-2xl">Next 7 Days Footprint Prediction</CardTitle>
           <CardDescription>
             An AI-powered forecast of your carbon emissions for the upcoming
             week.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+          <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
             <BarChart accessibilityLayer data={chartData}>
               <CartesianGrid vertical={false} />
               <XAxis
@@ -117,7 +117,7 @@ export function ResultsDisplay({ results }: { results: FormState }) {
                 cursor={false}
                 content={<ChartTooltipContent indicator="dot" />}
               />
-              <Bar dataKey="footprint" fill="var(--color-footprint)" radius={4} />
+              <Bar dataKey="footprint" fill="var(--color-footprint)" radius={8} />
             </BarChart>
           </ChartContainer>
         </CardContent>
@@ -128,27 +128,27 @@ export function ResultsDisplay({ results }: { results: FormState }) {
         )}
       </Card>
 
-      <Card className="shadow-lg">
+      <Card className="shadow-lg rounded-2xl">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Lightbulb className="text-primary" /> Personalized Recommendations
+          <CardTitle className="flex items-center gap-3 font-headline text-2xl">
+            <Lightbulb className="text-primary h-7 w-7" /> Personalized Recommendations
           </CardTitle>
           <CardDescription>
             Simple steps you can take to reduce your environmental impact.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {recommendations?.map((rec, index) => (
-              <li key={index} className="flex items-start gap-3">
-                <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <span>{rec}</span>
+              <li key={index} className="flex items-start gap-4">
+                <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-primary" />
+                <span className="text-base">{rec}</span>
               </li>
             )) ??
               Array.from({ length: 3 }).map((_, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <Skeleton className="h-5 w-5 rounded-full" />
-                  <Skeleton className="h-5 flex-grow" />
+                <li key={i} className="flex items-start gap-4">
+                  <Skeleton className="h-6 w-6 rounded-full" />
+                  <Skeleton className="h-6 flex-grow" />
                 </li>
               ))}
           </ul>

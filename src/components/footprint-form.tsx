@@ -28,7 +28,7 @@ import type { FormState } from '@/lib/schema';
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full text-lg py-6">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Calculating...
@@ -50,17 +50,17 @@ export function FootprintForm({
   fieldErrors,
 }: FootprintFormProps) {
   return (
-    <Card className="shadow-lg">
+    <Card className="shadow-2xl rounded-2xl">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-2xl">
-          <Leaf className="text-primary" />
+        <CardTitle className="flex items-center gap-3 text-2xl font-headline">
+          <Leaf className="text-primary h-8 w-8" />
           Enter Your Daily Habits
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="transportUsage" className="flex items-center gap-2">
+            <Label htmlFor="transportUsage" className="flex items-center gap-2 font-semibold">
               <Car /> Transportation
             </Label>
             <Select name="transportUsage" required>
@@ -92,7 +92,7 @@ export function FootprintForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="transportDistance">Distance (km)</Label>
+            <Label htmlFor="transportDistance" className="font-semibold">Distance (km)</Label>
             <Input
               id="transportDistance"
               name="transportDistance"
@@ -112,7 +112,7 @@ export function FootprintForm({
           <div className="space-y-2">
             <Label
               htmlFor="electricityConsumption"
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 font-semibold"
             >
               <Zap /> Electricity Consumption (kWh)
             </Label>
@@ -133,7 +133,7 @@ export function FootprintForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
+            <Label className="flex items-center gap-2 font-semibold">
               <Sprout /> Food Habits
             </Label>
             <Select name="foodHabits" required defaultValue="non-veg">
@@ -160,7 +160,7 @@ export function FootprintForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="wasteProduction" className="flex items-center gap-2">
+            <Label htmlFor="wasteProduction" className="flex items-center gap-2 font-semibold">
               <Trash2 /> Waste Production (kg)
             </Label>
             <Input
