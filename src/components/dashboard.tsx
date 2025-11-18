@@ -1,10 +1,9 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { calculateFootprint } from '@/app/actions';
 import { FootprintForm } from '@/components/footprint-form';
 import { ResultsDisplay } from '@/components/results-display';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import type { FormState } from '@/lib/schema';
 
@@ -18,7 +17,7 @@ export function Dashboard() {
     error: undefined,
     fieldErrors: {},
   };
-  const [state, formAction] = useFormState(calculateFootprint, initialState);
+  const [state, formAction] = useActionState(calculateFootprint, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
