@@ -38,7 +38,7 @@ const prompt = ai.definePrompt({
   output: {schema: PredictFutureFootprintOutputSchema},
   prompt: `You are an AI carbon footprint prediction expert.
 
-  Given the following historical carbon footprint data, predict the carbon footprint for the next 7 days.  Return ONLY the predicted numerical carbon footprint for the next 7 days (with no other text), followed by an explanation of your prediction.
+  Given the following historical carbon footprint data, predict the carbon footprint for the next 7 days. Provide a brief explanation of your prediction methodology.
 
   Historical Data (CSV):
   {{{historicalData}}}`,
@@ -52,26 +52,24 @@ const predictFutureFootprintFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    const textOutput = output?.text || '';
     
-    // Parse the output to separate the predicted footprint (array of numbers) and explanation
-    const regex = /([-+]?(\d*\.)?\d+)/g; // Matches floating point and integer numbers
-    const predictedFootprintMatches: number[] = [];
-    let match;
-
-    while ((match = regex.exec(textOutput)) !== null && predictedFootprintMatches.length < 7) {
-      predictedFootprintMatches.push(parseFloat(match[0]));
+    // Ensure we have a valid output, otherwise return a default.
+    if (!output) {
+      return {
+        predictedFootprint: Array(7).fill(0),
+        explanation: "Could not generate a prediction at this time."
+      }
     }
 
-    // Anything that's not a number is part of the explanation.
-    const explanation = textOutput.replace(regex, '').replace(/[, ]+/g, ' ').trim();
-
-    // Ensure we have 7 days, padding with 0 if necessary
-    while (predictedFootprintMatches.length < 7) {
-      predictedFootprintMatches.push(0);
+    // Ensure we have exactly 7 days, padding with 0 if necessary
+    const predictedFootprint = output.predictedFootprint || [];
+    while (predictedFootprint.length < 7) {
+      predictedFootprint.push(0);
     }
-    const predictedFootprint = predictedFootprintMatches.slice(0, 7);
-
-    return {predictedFootprint, explanation};
+    
+    return {
+      predictedFootprint: predictedFootprint.slice(0, 7),
+      explanation: output.explanation || 'No explanation provided.'
+    };
   }
 );
